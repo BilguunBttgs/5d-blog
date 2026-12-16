@@ -1,18 +1,24 @@
-import { Header } from "@/components/Header";
-import { Hero } from "@/components/Hero";
-import { NewsCard } from "@/components/NewsCard";
+"use client";
+
+import { MyCard } from "@/components/Card";
+import { Button } from "@/components/ui/button";
+import { useState } from "react";
 
 export default function Home() {
+  const [step, setStep] = useState(1);
+
+  const handleNext = () => {
+    if (step < 3) {
+      setStep(step + 1);
+    }
+  };
+
   return (
-    <div className="bg-[#fdf9f1]">
-      <Header />
-      <Hero />
-      <div className="flex gap-4 m-auto w-fit">
-        <NewsCard title="Hello world" desc="akajkldsajflds" />
-        <NewsCard title="Bye world" desc="mcnxv,cnx,mv" />
-        <NewsCard title="Wassap world" desc="123412341" />
-        <NewsCard title="Sainu world" desc="vncx mvnx cm" />
-      </div>
+    <div>
+      {step === 1 && <MyCard />}
+      {step === 2 && <div>2 step</div>}
+      {step === 3 && <div>3 step</div>}
+      <Button onClick={handleNext}>Next</Button>
     </div>
   );
 }
